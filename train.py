@@ -69,12 +69,10 @@ if __name__ == '__main__':
     dataset_size = len(train_data_loader)
     print('#training images = %d' % dataset_size)
 
-    # 4. 准备验证数据选项 (使用 REDDIT 平台作为验证集)
+    # 4. 准备验证数据选项
     val_opt = get_val_opt(original_dataroot, original_val_split)
 
-    # ❗️ 核心修正：val_opt.dataroot 必须精确指向二分类目录
-    # WildRF/test/reddit 是最合适的验证集，它下面有 0_real 和 1_fake
-    val_opt.dataroot = os.path.join(val_opt.dataroot, val_opt.val_split, 'reddit')
+    val_opt.dataroot = os.path.join(val_opt.dataroot, val_opt.val_split)
 
     # 检查验证路径
     if not os.path.isdir(val_opt.dataroot):

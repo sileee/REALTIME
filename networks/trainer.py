@@ -14,11 +14,17 @@ class Trainer(BaseModel):
         super(Trainer, self).__init__(opt)
 
         if self.isTrain and not opt.continue_train:
-            self.model = LaDeDa9(num_classes=1)
+            #作者没加NPR处理
+            # self.model = LaDeDa9(num_classes=1)
+            self.model = LaDeDa9(num_classes=1, preprocess_type=opt.preprocess)
             self.model.fc = nn.Linear(2048, 1)
-            torch.nn.init.normal_(self.model.fc.weight.data, 0.0, opt.init_gain)
+            torch.nn.init.kaiming_normal_(self.model.fc.weight, mode='fan_in', nonlinearity='relu')
+            torch.nn.init.constant_(self.model.fc.bias, 0.0)
+            torch.nn.init.normal_(self.model.fc.weight.data, 0.0)
         if not self.isTrain or opt.continue_train:
-            self.model = LaDeDa9(pretrained=False, num_classes=1)
+            # self.model = LaDeDa9(pretrained=False, num_classes=1)
+            self.model = LaDeDa9(pretrained=False, num_classes=1,
+                                 preprocess_type=opt.preprocess)
 
         if self.isTrain:
             self.loss_fn = nn.BCEWithLogitsLoss()
